@@ -6,7 +6,7 @@ async function bootstrap() {
 
   app.enableCors();
   
-  const port = process.env.BACKEND_PORT || 3000;
+  const port = parseInt(process.env.PORT || process.env.BACKEND_PORT || '3000', 10);
   
   await app.listen(port);
   console.log(`🚀 Proxy API is running on: http://localhost:${port}`);
